@@ -25,7 +25,25 @@ class Signal:
     last_price: float
 
 
-def momentum_signal(symbol: str, prices: list[float], fast: int = 6, slow: int = 24) -> Signal:
+def pacing_threshold(fills_done: int, hours_left: float, base: float = 0.004) -> float:
+    """Lower the entry bar when behind the >=10-fill requirement.
+
+    The competition needs at least 10 fills in the window; a purely
+    conservative threshold could end the week disqualified on count alone.
+    Behind pace near the deadline, accept weaker trends (position size
+    still scales with strength, so these stay small).
+    """
+    if fills_done >= 10:
+        return base
+    if hours_left <= 24:
+        return 0.0005
+    if hours_left <= 72:
+        return 0.0015
+    return base
+
+
+def momentum_signal(symbol: str, prices: list[float], fast: int = 6, slow: int = 24,
+                    threshold: float = 0.004) -> Signal:
     """Return a bounded trend signal; insufficient/flat data means hold."""
     if len(prices) < slow or any(p <= 0 for p in prices):
         return Signal(symbol, "hold", 0.0, prices[-1] if prices else 0.0)
@@ -34,9 +52,9 @@ def momentum_signal(symbol: str, prices: list[float], fast: int = 6, slow: int =
     deviation = (fast_ma - slow_ma) / slow_ma
     # Require a clear move before trading; this is a practice entry, so
     # avoiding churn and blow-up matters more than squeezing every tick.
-    if deviation > 0.004:
+    if deviation > threshold:
         return Signal(symbol, "buy", min(abs(deviation) * 100, 1.0), prices[-1])
-    if deviation < -0.004:
+    if deviation < -threshold:
         return Signal(symbol, "sell", min(abs(deviation) * 100, 1.0), prices[-1])
     return Signal(symbol, "hold", abs(deviation) * 100, prices[-1])
 

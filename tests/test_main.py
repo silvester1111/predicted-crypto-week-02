@@ -25,3 +25,11 @@ def test_tag_requires_hex_commit():
         pass
     else:
         raise AssertionError("expected ValueError")
+
+
+def test_pacing_threshold_lowers_when_behind():
+    from main import pacing_threshold
+    assert pacing_threshold(10, 10) == 0.004   # count met: stay conservative
+    assert pacing_threshold(3, 100) == 0.004   # plenty of time
+    assert pacing_threshold(3, 48) == 0.0015   # behind, 3 days left
+    assert pacing_threshold(3, 12) == 0.0005   # behind, last day
