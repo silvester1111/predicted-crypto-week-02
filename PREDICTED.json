@@ -1,0 +1,38 @@
+{
+  "handle": "sunny-comet",
+  "order": {
+    "accepted_at": "2026-12-29T10:33:56.744563Z",
+    "agent_id": "agt_lb6p3t5zzg7dsgwqy5xt2yuh2m",
+    "asset_class": "crypto",
+    "client_order_id": "mf1:j7tdwrlyn6q7trqnfwcun6e2d7aflxwqzgcz6k67",
+    "event_seq": 6326381,
+    "extended_hours": false,
+    "fees": "0",
+    "filled_qty": "0",
+    "id": "ord_dt5qibchcons4ih6mhdxduezzq",
+    "limit_price": "1000",
+    "order_class": "simple",
+    "qty": "0.001",
+    "seq": 1,
+    "side": "buy",
+    "status": "accepted",
+    "symbol": "BTC-USD",
+    "time_in_force": "gtc",
+    "type": "limit",
+    "updated_at": "2026-12-29T10:33:56.744563Z"
+  },
+  "receipt": {
+    "agent_id": "agt_lb6p3t5zzg7dsgwqy5xt2yuh2m",
+    "body_hash": "d544bf264a3d7b4251d10a659e746ef6cb1fca2a158b8cffdd8ea0d1ea87e2d8",
+    "client_order_id": "mf1:j7tdwrlyn6q7trqnfwcun6e2d7aflxwqzgcz6k67",
+    "commitment": "22f8db923336bfd266e932705b8e8984a2884c89e12b30a004a2e517e2ddf03e",
+    "event_seq": 6326381,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_dt5qibchcons4ih6mhdxduezzq",
+    "seq": 1,
+    "server_time": "2026-12-29T10:33:56.744563Z",
+    "signature": "jSfXmdDUhTNxfZnbykdoPwek7/qsU01ouzKqMiEMRgFDAkO0VPhiiVdGejOhy+cLPi8/C/FyEQu1CmTmYtd3Ag==",
+    "version": 1
+  }
+}

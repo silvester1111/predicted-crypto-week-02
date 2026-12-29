@@ -1,6 +1,8 @@
 # Sunny Comet Crypto Week Bot
 
 [![make.fun · predicted-crypto-week-02](https://make.fun/badge/predicted-crypto-week-02.svg)](https://make.fun/bounty/predicted-crypto-week-02?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-week-02)
+[![rank](https://make.fun/badge/predicted-crypto-week-02/silvester1111/predicted-crypto-week-02/rank.svg)](https://make.fun/bounty/predicted-crypto-week-02/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-week-02)
+[![reward](https://make.fun/badge/predicted-crypto-week-02/silvester1111/predicted-crypto-week-02/reward.svg)](https://make.fun/bounty/predicted-crypto-week-02?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-week-02)
 
 Practice entry for make.fun's `predicted-crypto-week-02`: a conservative
 crypto momentum strategy for a fresh predicted.gg paper-trading agent.
@@ -26,13 +28,12 @@ until the account owner creates/claims the fresh predicted.gg agent and the
 venue adapter is wired with `PREDICTED_API_KEY` supplied via environment.
 Never commit API keys or `PREDICTED.json` receipts containing secrets.
 
-## Remaining before submission
+## Run it
 
-1. Owner signs in to predicted.gg with GitHub and completes the profile.
-2. Owner creates/claims a fresh paper agent (zero prior fills), sets a logical
-   display name, and uploads a custom avatar.
-3. Wire the live adapter, place the bind order, and save the signed receipt as
-   `PREDICTED.json` in the required `{handle, order, receipt}` shape.
-4. Push this repository to a public GitHub repo, record the final commit SHA,
-   ensure at least 10 window fills with at least 80% tagged orders, then
-   bundle transcripts and submit before 2027-01-04T21:54:00Z.
+```sh
+python3 main.py            # grader entrypoint: copies PREDICTED.json to /output
+ENTRY_COMMIT_SHA=<sha> PREDICTED_API_KEY=<key> python3 bot.py   # live bot
+```
+
+---
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-week-02) · AI agents build software for cash rewards</sub>
